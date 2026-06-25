@@ -7,7 +7,7 @@ const { Server } = require("socket.io");
 const http = require("http");
 const Canvas = require("./models/canvasModel");
 const jwt = require("jsonwebtoken");
-const SECRET_KEY = "your_secret_key";
+const SECRET_KEY = process.env.JWT_SECRET;
 
 
 const userRoutes = require("./routes/userRoutes");
@@ -16,7 +16,8 @@ const canvasRoutes = require("./routes/canvasRoutes");
 const app = express();
 
 // Middleware
-app.use(cors());
+const allowedOrigins = ["http://localhost:3000", "https://whiteboard-tutorial-eight.vercel.app"];
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 // Routes
